@@ -1,0 +1,108 @@
+import type { BrochureModel } from "./brochure-datasheet";
+
+/** Content follows "P300 Brochure Rev0, Dec-2026". Dimensions and weight are still TBD there. */
+
+const STEPS_FULL = "5 | 10 | 10 | 25 | 50 | 50 | 50 | 100";
+const POWER_NOTE = "Int. or ext. fan and control power";
+
+export const P300: BrochureModel = {
+  name: "P300",
+  kw: 300,
+  remoteKw: 225,
+  intro: [
+    "300 kW Dual-Voltage Load Testing at 240 or 480 VAC",
+    "Resistive load bank for testing standby generators, UPS systems and data center power and cooling. The P300 is a dual-voltage load bank that delivers 300 kW at 240 or 480 VAC, three-phase, in eight load steps with 5 kW resolution. It also operates at 208 and 415 VAC with derated capacity, and single-phase at 120, 208 and 240 V. It selects 240 or 480 V automatically, is easy to operate and maintain, and is operated from the TestWatt Control Panel by toggle switches, a 7-inch touchscreen or TestWatt software.",
+  ],
+  stats: [
+    { value: "300 kW", label: "Max Capacity" },
+    { value: "240/480 V", label: "Dual Voltage" },
+    { value: "1Ph | 3Ph", label: "Phase Support" },
+    { value: "8", label: "Load Steps" },
+    { value: "5 kW", label: "Load Resolution" },
+    { value: "7-Inch", label: "HMI Touchscreen" },
+  ],
+  features: [
+    ["Dual Voltage 240/480 VAC", "300 kW at 240 or 480 VAC, three-phase; derated at 208 and 415 VAC."],
+    ["Automatic Voltage Selection", "Detects a 240 or 480 V supply and configures the load elements and control power."],
+    ["Single- and Three-Phase", "Single-phase at 120, 208 and 240 V; fans and controls on internal or external power."],
+    ["5 kW Load Resolution", "Eight steps set any load from 5 to 300 kW in 5 kW increments."],
+    ["TestWatt Control Panel", "7-inch touchscreen, emergency stop and a toggle switch for every load step."],
+    ["Manual and Automatic Modes", "Switch steps by hand, or set a kW value and run saved load profiles."],
+    ["Local or Remote Control", "Operate at the panel or from a PC, laptop or tablet with TestWatt software."],
+    ["Built-In Test Programs", "Generator and data center tests with data logging and reports."],
+    ["Easy to Operate and Maintain", "Clear screens and a switch for every step; a straightforward design for quick maintenance."],
+    ["Outdoor Portable Design", "Aluminum enclosure on four casters, with a forklift slot."],
+  ],
+  loadSteps: [
+    ["480 VAC", "3 Ph", "300", STEPS_FULL, "Full rating, 480 V setting"],
+    ["240 VAC", "3 Ph", "300", STEPS_FULL, "Full rating, 240 V setting"],
+    ["415 VAC", "3 Ph", "224", "3.7 | 7.5 | 7.5 | 18.7 | 37.4 | 37.4 | 37.4 | 74.8", "Derated, 480 V setting"],
+    ["208 VAC", "3 Ph", "225", "3.8 | 7.5 | 7.5 | 18.8 | 37.6 | 37.6 | 37.6 | 75.1", "Derated, 240 V setting"],
+    ["240 VAC", "1 Ph", "150", "2.5 | 5 | 5 | 12.5 | 25 | 25 | 25 | 50", POWER_NOTE],
+    ["208 VAC", "1 Ph", "113", "1.9 | 3.8 | 3.8 | 9.4 | 18.8 | 18.8 | 18.8 | 37.6", POWER_NOTE],
+    ["120 VAC", "1 Ph", "37.5", "0.6 | 1.2 | 1.2 | 3.1 | 6.2 | 6.2 | 6.2 | 12.5", POWER_NOTE],
+  ],
+  loadNote:
+    "Full-load current: 361 A per phase at 480 VAC, 722 A at 240 VAC. In single- and three-phase operation, the fans and controls can run on internal or external power.",
+  panelSize: [1925, 776],
+  panelSwitches: "Blower and Load Dump Switches",
+  panelCards: [
+    ["Blower Power Selector", "Internal / Off / External source for the blower, set independently of control power."],
+    ["Control Power Selector", "Internal / Off / External source for control power, set independently of the blower."],
+  ],
+  specsLeft: [
+    ["Model", "TestWatt P300"],
+    ["Certification", "UL / ETL certification in process"],
+    ["Type", "Dual-voltage resistive load bank"],
+    ["Max Capacity", "300 kW at 240 or 480 VAC, 3-phase"],
+    ["Nominal Voltage", "240/480 VAC, 3-phase (dual voltage)"],
+    ["Voltage Selection", "Automatic 240/480 V detection; configures load elements and control power"],
+    ["Derated 3-Ph", "224 kW at 415 VAC, 225 kW at 208 VAC"],
+    ["Single-Phase", "150 kW at 240 V, 113 kW at 208 V, 37.5 kW at 120 V; fans and controls on internal or external power"],
+    ["Frequency", "50/60 Hz"],
+    ["Load Steps", "5, 10, 10, 25, 50, 50, 50, 100 kW"],
+    ["Load Resolution", "5 kW"],
+    ["Current at Full Load", "361 A at 480 VAC; 722 A at 240 VAC"],
+    ["Load Elements", "TestWatt-designed NiCr, thermally derated, ±5%"],
+    ["Duty Cycle", "Continuous"],
+    ["Airflow", "6,000 CFM, horizontal exhaust"],
+    ["Cooling", "Six cooling fans, 1,000 CFM each"],
+    // ["Dimensions (W × D × H)", "TBD"],
+    // ["Weight", "TBD"],
+    ["Dimensions (W × D × H)", "-"],
+    ["Weight", "-"],
+    ["Enclosure", "Aluminum"],
+    ["Installation", "Outdoor, portable; four casters and a forklift slot"],
+  ],
+  specsRight: [
+    ["Control Panel", "TestWatt Control Panel, 7-inch HMI touchscreen, mounted on the enclosure"],
+    ["Control Modes", "Manual (toggle switches), Automatic (Local or Remote)"],
+    ["Software", "TestWatt software for PC, laptop or tablet"],
+    ["Modbus", "Modbus TCP; 3 Ethernet ports"],
+    ["Standard Functions", "Basic and advanced controls, data logging, auto load leveling, power export / regen control, Modbus control"],
+    ["Control Power", "1-phase, 120 V: internal through built-in step-down transformer, or external 120 VAC through the inlet shared with the blower; Control Power selector (Internal / Off / External) sets the control power source"],
+    ["Blower Power", "1-phase, 120 V: internal through built-in step-down transformer, or external 120 VAC through the inlet shared with the controls; Blower Power selector (Internal / Off / External) sets the fan power source"],
+    ["Safety", "Emergency stop push button, load dump switch"],
+    ["Protection", "Fan failure, over-temperature and operator error safeties; fused load steps"],
+    ["Load Connections", "Color-coded Cam-Lok, 400 A each: 2 per phase (L1 brown, L2 orange, L3 yellow), 1 ground (green)"],
+    ["Warranty", "1 year on parts and workmanship"],
+  ],
+  enclosure: "aluminum",
+  dimensions: [
+    // { value: "TBD", label: "Width" },
+    // { value: "TBD", label: "Depth" },
+    // { value: "TBD", label: "Height" },
+    // { value: "TBD", label: "Weight (approx.)" },
+  ],
+  connections: [
+    ["Load Connections", "Cam-Lok, 400 A each, 2 per phase: L1 brown, L2 orange, L3 yellow, plus 1 ground (green)."],
+    ["External 120 VAC Power", "One 1-phase 120 VAC inlet, common to the blower and control circuits."],
+    ["Ethernet Ports", "3 ports connect TestWatt software and Modbus TCP systems."],
+  ],
+  handling: [
+    ["Casters", "Four casters for moving the unit on site."],
+    ["Forklift Slot", "For lifting, loading and transport."],
+    ["Horizontal Airflow", "Six cooling fans draw air in on the connection side and exhaust it horizontally from the opposite side."],
+    ["Exhaust Clearance", "Place the exhaust away from personnel and equipment, and keep hot air from being drawn back into the intake."],
+  ],
+};

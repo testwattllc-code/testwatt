@@ -87,6 +87,7 @@ export function SectionHeading({
   light = false,
   maxWidth,
   className = "",
+  as: Title = "h2",
 }: {
   kicker?: string;
   heading: ReactNode;
@@ -94,17 +95,18 @@ export function SectionHeading({
   light?: boolean;
   maxWidth?: number;
   className?: string;
+  as?: "h1" | "h2";
 }) {
   const style = maxWidth ? { maxWidth } : undefined;
   return (
     <div className={`section-heading ${className}`}>
       {kicker && <Kicker>{kicker}</Kicker>}
-      <h2
+      <Title
         className={`section-heading__title${light ? " section-heading__title--light" : ""}`}
         style={style}
       >
         {heading}
-      </h2>
+      </Title>
       {body &&
         (Array.isArray(body) ? body : [body]).map((paragraph) => (
           <p

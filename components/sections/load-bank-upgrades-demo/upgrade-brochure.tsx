@@ -28,13 +28,13 @@ function Shot({
 }) {
   return (
     <Image
-      src={`${IMG}/${name}.png`}
+      src={`${IMG}/${name}.webp`}
       width={w}
       height={h}
       alt={alt}
       className={`ub-shot ${className}`}
       loading={loading}
-      quality={95}
+      quality={85}
       sizes="(max-width: 900px) 100vw, 1200px"
     />
   );

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { ALL_MODELS, modelPath } from "@/lib/models";
 import { NAV_LINKS, SALES_EMAIL, SUPPORT_EMAIL } from "@/lib/site";
 
 const MARK = "/images/testwatt-logo-trimmed.png";
@@ -17,6 +18,7 @@ const CREDENTIALS = [
 ];
 
 const ROTATE_MS = 4200;
+
 
 function isActive(pathname: string, to: string) {
   return to === "/" ? pathname === "/" : pathname.startsWith(to);
@@ -69,6 +71,61 @@ function ArrowRight() {
   );
 }
 
+/** "Models" item of the desktop nav: opens on hover, keyboard focus or tap. */
+function ModelsMenu({ pathname, delay }: { pathname: string; delay: number }) {
+  const [open, setOpen] = useState(false);
+  const active = isActive(pathname, "/models");
+
+  return (
+    <div
+      className={`site-header__dropdown${open ? " site-header__dropdown--open" : ""}`}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        style={{ animationDelay: `${delay}ms` }}
+        className={`site-header__nav-link site-header__dropdown-toggle${active ? " site-header__nav-link--active" : ""}`}
+        aria-expanded={open}
+        aria-controls="models-menu"
+        onClick={() => setOpen(true)}
+      >
+        Models
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+
+      <div id="models-menu" className="site-header__menu">
+        <ul>
+          {ALL_MODELS.map((model) => (
+            <li key={model.slug}>
+              <Link
+                href={modelPath(model.slug)}
+                className="site-header__menu-link"
+                aria-current={pathname === modelPath(model.slug) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {model.name}
+                <span className="site-header__menu-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function MobileNav({
   id,
   open,
@@ -92,15 +149,32 @@ function MobileNav({
     >
       <nav aria-label="Mobile navigation">
         {NAV_LINKS.map((link) => (
-          <Link
-            key={link.label}
-            href={link.to}
-            onClick={onClose}
-            className={`mobile-nav__link${isActive(pathname, link.to) ? " mobile-nav__link--active" : ""
-              }`}
-          >
-            {link.label}
-          </Link>
+          <Fragment key={link.label}>
+            <Link
+              href={link.to}
+              onClick={onClose}
+              className={`mobile-nav__link${isActive(pathname, link.to) ? " mobile-nav__link--active" : ""
+                }`}
+            >
+              {link.label}
+            </Link>
+
+            {/* Models sit right after Home. */}
+            {link.to === "/" && (
+              <details className="mobile-nav__models">
+                <summary
+                  className={`mobile-nav__link${isActive(pathname, "/models") ? " mobile-nav__link--active" : ""}`}
+                >
+                  Models
+                </summary>
+                {ALL_MODELS.map((model) => (
+                  <Link key={model.slug} href={modelPath(model.slug)} onClick={onClose} className="mobile-nav__sublink">
+                    {model.name}
+                  </Link>
+                ))}
+              </details>
+            )}
+          </Fragment>
         ))}
       </nav>
 
@@ -192,16 +266,18 @@ export default function SiteHeader() {
 
           <nav className="site-header__nav" aria-label="Main navigation">
             {NAV_LINKS.map((link, index) => (
-              <Link
-                key={link.label}
-                href={link.to}
-                aria-current={isActive(pathname, link.to) ? "page" : undefined}
-                style={{ animationDelay: `${80 + index * 70}ms` }}
-                className={`site-header__nav-link${isActive(pathname, link.to) ? " site-header__nav-link--active" : ""
-                  }`}
-              >
-                {link.label}
-              </Link>
+              <Fragment key={link.label}>
+                <Link
+                  href={link.to}
+                  aria-current={isActive(pathname, link.to) ? "page" : undefined}
+                  style={{ animationDelay: `${80 + index * 70}ms` }}
+                  className={`site-header__nav-link${isActive(pathname, link.to) ? " site-header__nav-link--active" : ""
+                    }`}
+                >
+                  {link.label}
+                </Link>
+                {link.to === "/" && <ModelsMenu pathname={pathname} delay={115} />}
+              </Fragment>
             ))}
           </nav>
 
