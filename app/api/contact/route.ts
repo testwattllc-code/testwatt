@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { Resend } from "resend";
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB per PDF
@@ -23,13 +23,14 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const formData = await req.formData();
+
     const name = formData.get("name");
     const company = formData.get("company");
     const email = formData.get("email");
     const phone = formData.get("phone");
     const service = formData.get("service");
     const details = formData.get("details");
-
+    console.log("Received form data:", { name, company, email, phone, service, details });
     const attachmentEntry = formData.get("attachments");
     const attachmentFile =
       attachmentEntry instanceof File && attachmentEntry.size > 0 ? attachmentEntry : null;
@@ -92,7 +93,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Please provide more details (minimum 10 characters)." }, { status: 400 });
     }
 
-    const adminEmail = process.env.ADMIN_EMAIL || "admin@testwatt.com";
+    // const adminEmail = process.env.ADMIN_EMAIL || "admin@testwatt.com";
+    const adminEmail = process.env.ADMIN_EMAIL || 'Marketing_TestWatt@outlook.com';
     const fromAddress = process.env.RESEND_FROM_EMAIL || "TestWatt Leads <onboarding@resend.dev>";
     const submittedAt = new Date().toLocaleString("en-US", {
       timeZone: "UTC",
@@ -188,7 +190,7 @@ export async function POST(req: Request) {
               Attached File
             </td>
             <td style="padding: 12px 14px; font-size: 14px; color: #0f172a;">
-              ${attachmentFile.name} attached below
+              ${attachmentFile.name.replace(/[<>&]/g, "")} (sent in a separate email)
             </td>
           </tr>`
         : ""
@@ -214,27 +216,48 @@ export async function POST(req: Request) {
 </html>
     `;
 
-    const resendAttachments = attachmentFile
-      ? [
-        {
-          filename: attachmentFile.name || "attachment.pdf",
-          content: Buffer.from(await attachmentFile.arrayBuffer()),
-        },
-      ]
-      : undefined;
-
+    // The details go first, without the file, so the visitor gets a quick answer.
+    const subject = `New Enquiry: ${cleanService} — ${cleanCompany} (${cleanName})`;
     const { data, error } = await resend.emails.send({
       from: fromAddress,
       to: [adminEmail],
       replyTo: cleanEmail,
-      subject: `New Enquiry: ${cleanService} — ${cleanCompany} (${cleanName})`,
+      subject,
       html: emailHtml,
-      attachments: resendAttachments,
     });
 
     if (error) {
       console.error("Resend API error:", error);
       return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    // The PDF follows in a second email, after the response has been sent.
+    if (attachmentFile) {
+      const filename = attachmentFile.name || "attachment.pdf";
+      const content = Buffer.from(await attachmentFile.arrayBuffer());
+      const email = { from: fromAddress, to: [adminEmail], replyTo: cleanEmail };
+
+      after(async () => {
+        try {
+          const file = await resend.emails.send({
+            ...email,
+            subject: `PDF for: ${subject}`,
+            text: `The PDF sent by ${cleanName} (${cleanEmail}) is attached.`,
+            attachments: [{ filename, content }],
+          });
+          if (!file.error) return;
+          console.error("Resend attachment error:", file.error);
+        } catch (err) {
+          console.error("Resend attachment exception:", err);
+        }
+        // Tell the team, so they can ask the visitor for the file.
+        const notice = await resend.emails.send({
+          ...email,
+          subject: `PDF NOT DELIVERED: ${subject}`,
+          text: `The file "${filename}" from ${cleanName} could not be delivered. Please ask them to send it to you: ${cleanEmail}`,
+        });
+        if (notice.error) console.error("Resend notice error:", notice.error);
+      });
     }
 
     return NextResponse.json({ success: true, id: data?.id });

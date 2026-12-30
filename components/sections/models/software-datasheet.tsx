@@ -307,9 +307,8 @@ export default function SoftwareDatasheet() {
     <section className="section ds" aria-labelledby="software-heading">
       <div className="container">
         <SectionHeading
-          as="h1"
           kicker="Software brochure • LabVIEW-based load bank control"
-          heading={<span id="software-heading">One Platform for Your Load Bank Fleet</span>}
+          heading={<span id="software-heading">TestWatt Software</span>}
           body="Control load banks from different manufacturers on a single platform. The LabVIEW-based software runs on a Windows PC, laptop or tablet and communicates with each load bank through its Modbus registers."
           className="section-heading--mb"
         />

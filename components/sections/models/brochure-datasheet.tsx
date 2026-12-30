@@ -202,10 +202,9 @@ export default function BrochureDatasheet({ model }: { model: BrochureModel }) {
     <section className="section ds" aria-labelledby={headingId}>
       <div className="container">
         <SectionHeading
-          as="h1"
           kicker="Resistive load bank • Product brochure"
           heading={<span id={headingId}>{name}</span>}
-          body={model.intro}
+          body={model.intro.slice(1)}
           className="section-heading--mb"
         />
         <p className="ds-tag">UL / ETL certification in process</p>
@@ -322,10 +321,12 @@ export default function BrochureDatasheet({ model }: { model: BrochureModel }) {
           Outdoor {model.mobility ?? "portable"} enclosure in {model.enclosure}. Dimensions in inches [mm].
         </p> : <></>}
         {drawing && (
-          <Screen
-            shot={shot(name, "dimensions", drawing.width, drawing.height, drawing.alt)}
-            sizes="(max-width: 1240px) 92vw, 1200px"
-          />
+          <div className="ds-drawing">
+            <Screen
+              shot={shot(name, "dimensions-views", drawing.width, drawing.height, drawing.alt)}
+              sizes="(max-width: 900px) 92vw, 820px"
+            />
+          </div>
         )}
         <div className="ds-stats ds-stats--dims">
           {model.dimensions.map((d) => (

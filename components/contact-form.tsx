@@ -143,6 +143,8 @@ export default function ContactForm() {
   const [attachment, setAttachment] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // Set at once on submit, so a fast double click cannot send twice.
+  const sendingRef = useRef(false);
 
   function handleFormChange(event: FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -216,6 +218,7 @@ export default function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (sendingRef.current) return;
 
     const found = validate(form);
     if (Object.keys(found).length > 0) {
@@ -224,6 +227,7 @@ export default function ContactForm() {
     }
 
     setErrors({});
+    sendingRef.current = true;
     setSending(true);
     setSubmitError("");
 
@@ -248,6 +252,7 @@ export default function ContactForm() {
       console.error("Submission error:", error);
       setSubmitError(err?.message || "Failed to send enquiry. Please try again later.");
     } finally {
+      sendingRef.current = false;
       setSending(false);
     }
   }
@@ -409,7 +414,8 @@ export default function ContactForm() {
           </p>
         )}
 
-        <button type="submit" disabled={sending} className="btn btn-primary btn-lg btn-full">
+        <button type="submit" disabled={sending} aria-busy={sending} className="btn btn-primary btn-lg btn-full">
+          {sending && <span className="btn-spinner" aria-hidden="true" />}
           {sending ? "Sending..." : "Submit Enquiry"}
         </button>
 

@@ -79,7 +79,7 @@ export default function ModelTabs({ models }: { models: ModelOverview[] }) {
 function Overview({ model }: { model: ModelOverview }) {
   return (
     <>
-      <div className="explorer__intro">
+      <div className={`explorer__intro${model.image ? "" : " explorer__intro--wide"}`}>
         <div>
           <h3 className="explorer__name">{model.name}</h3>
           <p className="explorer__headline">{model.headline}</p>

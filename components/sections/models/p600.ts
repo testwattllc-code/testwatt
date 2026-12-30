@@ -86,9 +86,9 @@ export const P600: BrochureModel = {
   ],
   enclosure: "powder-coated mild steel",
   drawing: {
-    width: 2136,
+    width: 1295,
     height: 851,
-    alt: "P600 side and front views: 33.2 in deep, 58.3 in wide, 52.04 in high, with air exhaust, control panel, forklift pockets, connections and air inlet",
+    alt: "P600 side and front views: 33.2 in deep, 58.3 in wide, 52.04 in high, with air exhaust, control panel and forklift pockets",
   },
   dimensions: [
     { value: "58.3 in", label: "Width (1,481 mm)" },

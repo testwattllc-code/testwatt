@@ -42,21 +42,37 @@ const DETAILS: Record<string, Details> = {
       alt: "TestWatt P100 portable load bank",
     },
   },
-  p300: fromBrochure(
-    P300,
-    "Dual-voltage resistive load bank that selects 240 or 480 V automatically, for generators, UPS systems and data centers.",
-    ["Eight load steps, 5 kW resolution", "7-inch touchscreen and toggle switches", "Manual and automatic modes"],
-  ),
-  p600: fromBrochure(
-    P600,
-    "Dual-voltage resistive load bank that selects 240 or 480 V automatically, for generators, UPS systems and data centers.",
-    ["Eight load steps, 5 kW resolution", "7-inch touchscreen and toggle switches", "Outdoor portable design"],
-  ),
-  p1200: fromBrochure(
-    P1200,
-    "Stationary resistive load bank with vertical exhaust, for testing generators, UPS systems and data center power.",
-    ["Eight load steps, 50 kW resolution", "15 HP blower, 18,000 CFM", "Outdoor stationary design"],
-  ),
+  p300: {
+    ...fromBrochure(
+      P300,
+      "Dual-voltage resistive load bank that selects 240 or 480 V automatically, for generators, UPS systems and data centers.",
+      ["Eight load steps, 5 kW resolution", "7-inch touchscreen and toggle switches", "Manual and automatic modes"],
+    ),
+    // No picture in the home page overview.
+    image: undefined,
+  },
+  p600: {
+    ...fromBrochure(
+      P600,
+      "Dual-voltage resistive load bank that selects 240 or 480 V automatically, for generators, UPS systems and data centers.",
+      ["Eight load steps, 5 kW resolution", "7-inch touchscreen and toggle switches", "Outdoor portable design"],
+    ),
+    image: {
+      src: "/images/p600/dimensions-views.webp",
+      width: 1295,
+      height: 851,
+      alt: "P600 side and front view drawing",
+    },
+  },
+  p1200: {
+    ...fromBrochure(
+      P1200,
+      "Stationary resistive load bank with vertical exhaust, for testing generators, UPS systems and data center power.",
+      ["Eight load steps, 50 kW resolution", "15 HP blower, 18,000 CFM", "Outdoor stationary design"],
+    ),
+    // No picture in the home page overview.
+    image: undefined,
+  },
   software: {
     headline: "One Platform for Your Load Bank Fleet",
     summary:

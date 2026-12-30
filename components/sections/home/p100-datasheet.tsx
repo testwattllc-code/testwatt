@@ -395,7 +395,7 @@ export default function P100Datasheet({ headingAs = "h2" }: { headingAs?: "h1" |
         </div>
 
         <Heading className="p100-heading">TestWatt Services</Heading>
-        <CheckCards items={SERVICES} columns={3} />
+        <CheckCards items={SERVICES} />
       </Band>
     </section>
   );
