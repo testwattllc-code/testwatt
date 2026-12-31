@@ -181,7 +181,7 @@ export default function P100Datasheet({ headingAs = "h2" }: { headingAs?: "h1" |
               <strong>100 kW at 480/240 VAC</strong>, three-phase, and is configurable across{" "}
               <strong>single- and three-phase voltages from 120 to 480 V</strong> with full load-step control.
             </p>
-            <p className="p100-cert">
+            {/* <p className="p100-cert">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" strokeLinejoin="round" />
                 <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
@@ -190,7 +190,7 @@ export default function P100Datasheet({ headingAs = "h2" }: { headingAs?: "h1" |
                 <strong>Certification underway:</strong> TestWatt is in discussions with UL to certify the P100 to UL or
                 ETL standards.
               </span>
-            </p>
+            </p> */}
           </div>
           <figure className="p100-hero__figure">
             <Photo

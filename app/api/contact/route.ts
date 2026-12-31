@@ -94,8 +94,8 @@ export async function POST(req: Request) {
     }
 
     // const adminEmail = process.env.ADMIN_EMAIL || "admin@testwatt.com";
-    const adminEmail = process.env.ADMIN_EMAIL || 'Marketing_TestWatt@outlook.com';
-    const fromAddress = process.env.RESEND_FROM_EMAIL || "TestWatt Leads <onboarding@resend.dev>";
+    const adminEmail = 'Marketing_TestWatt@outlook.com';
+    const fromAddress = "TestWatt Leads <onboarding@resend.dev>";
     const submittedAt = new Date().toLocaleString("en-US", {
       timeZone: "UTC",
       dateStyle: "full",

@@ -14,9 +14,6 @@ export type ModelOverview = LoadBankModel & {
   image?: { src: string; width: number; height: number; alt: string };
 };
 
-/** Cabinet pictures for upcoming P-series models. */
-const TEASERS = ["/images/upcoming/model-teaser-a.webp", "/images/upcoming/model-teaser-b.webp"];
-
 export default function ModelTabs({ models }: { models: ModelOverview[] }) {
   const [active, setActive] = useState(models[0].slug);
 
@@ -60,7 +57,7 @@ export default function ModelTabs({ models }: { models: ModelOverview[] }) {
         ))}
       </div>
 
-      {models.map((model, index) => (
+      {models.map((model) => (
         <div
           key={model.slug}
           role="tabpanel"
@@ -69,7 +66,7 @@ export default function ModelTabs({ models }: { models: ModelOverview[] }) {
           hidden={active !== model.slug}
           className={`explorer__panel${model.headline ? "" : " explorer__panel--soon"}`}
         >
-          {model.headline ? <Overview model={model} /> : <ComingSoon model={model} index={index} />}
+          {model.headline ? <Overview model={model} /> : <ComingSoon model={model} />}
         </div>
       ))}
     </div>
@@ -112,9 +109,7 @@ function Overview({ model }: { model: ModelOverview }) {
   );
 }
 
-function ComingSoon({ model, index }: { model: ModelOverview; index: number }) {
-  const isPSeries = /^p\d+$/.test(model.slug);
-
+function ComingSoon({ model }: { model: ModelOverview }) {
   return (
     <div className="explorer__teaser">
       <div>
@@ -130,9 +125,6 @@ function ComingSoon({ model, index }: { model: ModelOverview; index: number }) {
           Contact us
         </Link>
       </div>
-      {isPSeries && (
-        <Image src={TEASERS[index % TEASERS.length]} alt="" width={420} height={535} sizes="260px" />
-      )}
     </div>
   );
 }
